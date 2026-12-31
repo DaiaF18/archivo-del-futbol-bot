@@ -1,0 +1,98 @@
+name: Archivo del Fútbol - Tarjetas 24/7
+
+on:
+  # Descomentar cuando des luz verde tras revisar el primer borrador:
+  # schedule:
+  #   - cron: '20 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modo editorial (auto alterna historia y noticias)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - 'auto'
+          - 'historia'
+          - 'noticias'
+      state:
+        description: 'Estado en Facebook (draft = borrador sin publicar, published = público)'
+        required: false
+        default: 'draft'
+        type: choice
+        options:
+          - 'draft'
+          - 'published'
+      dry_run:
+        description: 'Modo prueba (solo genera PNG, no sube a Facebook)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      force:
+        description: 'Ignorar enfriamiento entre publicaciones'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-publish-card:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generar y subir tarjeta 1080x1350
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_EXPECTED_PAGE_NAME: ${{ secrets.FB_EXPECTED_PAGE_NAME || 'Archivo del Fútbol' }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_FOLDER_TARJETAS: 1mubuOpVSV4vMyrzyf0jFgqmLqWjiq-0p
+          GDRIVE_FOLDER_GUIONES: 1SLByOLfEWisG9TZpGLYX6XkZjLcRtfQn
+          CARD_PUBLISH_STATE: draft
+        run: |
+          ARGS="--mode ${{ github.event.inputs.mode || 'auto' }}"
+          STATE="${{ github.event.inputs.state || 'draft' }}"
+          if [ "$STATE" = "draft" ]; then
+            ARGS="$ARGS --draft"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          elif [ -z "$FB_PAGE_ID" ] || [ -z "$FB_PAGE_ACCESS_TOKEN" ]; then
+            echo "[INFO] Aún faltan secrets FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN. Ejecutando en --dry-run."
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          python bot_futbol_tarjetas.py $ARGS
+
+      - name: Guardar historial si hubo subida
+        run: |
+          git config user.name "archivo-del-futbol-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if ! git diff --quiet history.json; then
+            git add history.json
+            git commit -m "chore: registrar tarjeta en history.json"
+            git pull --rebase origin main
+            git push
+          fi
