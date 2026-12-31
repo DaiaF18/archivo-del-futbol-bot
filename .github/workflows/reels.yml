@@ -2,8 +2,8 @@ name: Archivo del Fútbol - Reels 24/7
 
 on:
   schedule:
-    # Cada 6 horas (4 Reels/día, alternando historia y actualidad, escalonado al minuto :50)
-    - cron: '50 */6 * * *'
+    # Cada 12 horas (2 Reels/día alternando historia y actualidad — presupuesto Make Core 12 canales)
+    - cron: '50 */12 * * *'
   workflow_dispatch:
     inputs:
       mode:
