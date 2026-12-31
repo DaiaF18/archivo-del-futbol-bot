@@ -1,28 +1,28 @@
 name: Archivo del Fútbol - Reels 24/7
 
 on:
-  # Descomentar cuando des luz verde tras revisar el primer borrador:
-  # schedule:
-  #   - cron: '45 */3 * * *'
+  schedule:
+    # Cada 6 horas (4 Reels/día, alternando historia y actualidad, escalonado al minuto :50)
+    - cron: '50 */6 * * *'
   workflow_dispatch:
     inputs:
       mode:
         description: 'Modo editorial (auto alterna historia documental y noticias)'
         required: false
-        default: 'historia'
+        default: 'auto'
         type: choice
         options:
           - 'auto'
           - 'historia'
           - 'noticias'
       state:
-        description: 'Estado en Meta Business Suite (draft = borrador, published = público)'
+        description: 'Estado en Meta Business Suite (published = público, draft = borrador)'
         required: false
-        default: 'draft'
+        default: 'published'
         type: choice
         options:
-          - 'draft'
           - 'published'
+          - 'draft'
       dry_run:
         description: 'Modo prueba (solo renderiza MP4, no sube a Facebook)'
         required: false
@@ -32,13 +32,13 @@ on:
           - 'false'
           - 'true'
       force:
-        description: 'Ignorar enfriamiento de 3 horas'
+        description: 'Ignorar enfriamiento de 6 horas'
         required: false
-        default: 'true'
+        default: 'false'
         type: choice
         options:
-          - 'true'
           - 'false'
+          - 'true'
 
 permissions:
   contents: write
@@ -84,12 +84,12 @@ jobs:
           GDRIVE_FOLDER_GUIONES: 1SLByOLfEWisG9TZpGLYX6XkZjLcRtfQn
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           MAKE_WEBHOOK_SECRET: ${{ secrets.MAKE_WEBHOOK_SECRET }}
-          VIDEO_PUBLISH_STATE: draft
+          VIDEO_PUBLISH_STATE: published
           REEL_TTS_VOICE: es-MX-JorgeNeural
           REEL_TTS_RATE: '+5%'
         run: |
           ARGS="--mode ${{ github.event.inputs.mode || 'auto' }}"
-          STATE="${{ github.event.inputs.state || 'draft' }}"
+          STATE="${{ github.event.inputs.state || 'published' }}"
           ARGS="$ARGS --state $STATE"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"

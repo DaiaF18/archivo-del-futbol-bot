@@ -1,9 +1,9 @@
 name: Archivo del Fútbol - Tarjetas 24/7
 
 on:
-  # Descomentar cuando des luz verde tras revisar el primer borrador:
-  # schedule:
-  #   - cron: '20 * * * *'
+  schedule:
+    # Cada 3 horas (8 tarjetas/día, alternando historia y actualidad, escalonado al minuto :30)
+    - cron: '30 */3 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -16,13 +16,13 @@ on:
           - 'historia'
           - 'noticias'
       state:
-        description: 'Estado en Facebook (draft = borrador sin publicar, published = público)'
+        description: 'Estado en Facebook (published = público, draft = borrador)'
         required: false
-        default: 'draft'
+        default: 'published'
         type: choice
         options:
-          - 'draft'
           - 'published'
+          - 'draft'
       dry_run:
         description: 'Modo prueba (solo genera PNG, no sube a Facebook)'
         required: false
@@ -34,11 +34,11 @@ on:
       force:
         description: 'Ignorar enfriamiento entre publicaciones'
         required: false
-        default: 'true'
+        default: 'false'
         type: choice
         options:
-          - 'true'
           - 'false'
+          - 'true'
 
 permissions:
   contents: write
@@ -70,10 +70,10 @@ jobs:
           GDRIVE_FOLDER_GUIONES: 1SLByOLfEWisG9TZpGLYX6XkZjLcRtfQn
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           MAKE_WEBHOOK_SECRET: ${{ secrets.MAKE_WEBHOOK_SECRET }}
-          CARD_PUBLISH_STATE: draft
+          CARD_PUBLISH_STATE: published
         run: |
           ARGS="--mode ${{ github.event.inputs.mode || 'auto' }}"
-          STATE="${{ github.event.inputs.state || 'draft' }}"
+          STATE="${{ github.event.inputs.state || 'published' }}"
           if [ "$STATE" = "draft" ]; then
             ARGS="$ARGS --draft"
           fi

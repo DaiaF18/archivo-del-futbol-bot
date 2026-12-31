@@ -42,7 +42,7 @@ OUT_VIDEO_DIR = os.path.join(BASE_DIR, "out_video")
 FONTS_DIR = os.path.join(BASE_DIR, "fonts")
 AUDIO_DIR = os.path.join(BASE_DIR, "assets", "audio")
 
-VIDEO_INTERVAL_MINUTES = 165  # ~1 Reel cada 3 horas
+VIDEO_INTERVAL_MINUTES = 320  # ~1 Reel cada 6 horas
 DEFAULT_TTS_VOICE = "es-MX-JorgeNeural"
 DEFAULT_TTS_RATE = "+5%"
 REEL_WIDTH = 1080
@@ -1028,7 +1028,8 @@ def render_reel(resolved_beats, voice_path, ass_path, out_mp4, default_chapter, 
         "-map", "[vout]",
         "-map", "2:a:0",
         "-t", f"{total_duration:.3f}",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "23",
+        "-maxrate", "2400k", "-bufsize", "4800k",
         "-r", str(REEL_FPS), "-g", str(REEL_FPS * 2),
         "-pix_fmt", "yuv420p",
         "-c:a", "copy",
