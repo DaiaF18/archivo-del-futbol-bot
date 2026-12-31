@@ -139,14 +139,16 @@ RESPONDE ÚNICAMENTE JSON VÁLIDO:
 
 def call_gemini_news_reel(api_key, items, video_history):
     recent = video_history.get("published", [])[-20:]
-    prompt = f"""Eres el editor de Reels de actualidad de "Archivo del Fútbol" (medio deportivo serio en español para Latinoamérica).
+    prompt = f"""Eres el editor de Reels de "Archivo del Fútbol" (medio documental 100% fútbol en español para Latinoamérica).
 
-OBJETIVO:
-Elige UNA noticia real de fútbol de la lista de abajo y diseña un storyboard periodístico ágil de **6 a 8 beats** (22 a 34 segundos) basado ÚNICAMENTE en recursos REALES (CERO recreaciones IA en noticias actuales).
-- Si hay un hecho de ALTO IMPACTO confirmado por 2 medios con distinto "brand", usa news_type="breaking" y section="ÚLTIMA HORA".
-- Si no, usa news_type="general" y section en: NOTICIAS, FICHAJES, CHAMPIONS, SELECCIONES, CONCACAF o SUDAMÉRICA.
-- NO repitas ningún topic_key del historial.
-- Tipos de plano permitidos: "photo" (3-5 beats, fotos reales de jugadores/clubes/estadios), "map" (1 beat con estadio o ciudad real), "graphic" (1-2 beats con cifras verificadas de la noticia). PROHIBIDO usar "ai_recreation".
+OBJETIVO ESTRICTO (SOLO BOMBAS MUNDIALES — CERO RELLENO):
+Revisa la lista de abajo y responde has_video=true ÚNICAMENTE si existe una **BOMBA MUNDIAL DE FÚTBOL** confirmada por **AL MENOS 2 medios con distinto campo "brand"** (incluye ambos IDs en source_ids):
+- SÍ CALIFICA: fichaje histórico oficial de superestrella, título o final mayor (Champions, Mundial, Libertadores, Copa América, Eurocopa), goleada histórica, récord histórico roto, escándalo mayor o despido/renuncia bomba de élite.
+- PROHIBIDO (responde has_video=false): lesiones rutinarias (esguinces, bajas de semanas, molestias), previas de partidos, alineaciones probables, declaraciones de rutina, rumores sin confirmar o deportes que NO sean fútbol.
+- Si no hay una bomba mundial real confirmada por 2 medios, responde has_video=false (el bot publicará automáticamente un Reel de Archivo Histórico).
+- Diseña 6 a 8 beats (22 a 34 segundos) basado ÚNICAMENTE en recursos REALES (CERO recreaciones IA en noticias actuales).
+- NO repitas ningún topic_key ni el mismo suceso del historial.
+- Tipos de plano permitidos: "photo" (3-5 beats, fotos reales), "map" (1 beat con estadio o ciudad real), "graphic" (1-2 beats con cifras verificadas). PROHIBIDO "ai_recreation".
 
 HISTORIAL RECIENTE:
 {json.dumps(recent, ensure_ascii=False)}
@@ -157,13 +159,13 @@ NOTICIAS DE FÚTBOL DISPONIBLES:
 RESPONDE ÚNICAMENTE JSON VÁLIDO:
 {{
   "has_video": true o false,
-  "news_type": "breaking" o "general",
-  "section": "ÚLTIMA HORA" o "NOTICIAS" o "FICHAJES" o "CHAMPIONS" o "SELECCIONES" o "CONCACAF" o "SUDAMÉRICA",
+  "news_type": "breaking",
+  "section": "ÚLTIMA HORA" o "FICHAJES" o "CHAMPIONS" o "SELECCIONES" o "CONCACAF" o "SUDAMÉRICA",
   "mood": "tension" o "documentary",
   "reason": "motivo breve",
   "topic_key": "slug-en-kebab-case",
-  "source_ids": [id_1, id_2_opcional],
-  "headline": "Titular claro de máximo 11 palabras",
+  "source_ids": [id_1, id_2],
+  "headline": "Titular contundente de máximo 11 palabras",
   "caption": "Resumen verificado de 2-3 frases + 4 hashtags con #.",
   "beats": [
     {{
@@ -1082,10 +1084,11 @@ def main():
             else:
                 by_id = {it["id"]: it for it in items}
                 chosen_sources = base.dedupe_by_brand([by_id[i] for i in decision.get("source_ids", []) if i in by_id])
-                if not chosen_sources:
+                if len(chosen_sources) < 2:
+                    print("[INFO] Noticia sin confirmación de 2 medios independientes; cambiando a modo HISTORIA.")
                     content_mode = "historia"
                 else:
-                    default_chapter = (decision.get("section") or "FÚTBOL HOY").upper()
+                    default_chapter = (decision.get("section") or "ÚLTIMA HORA").upper()
 
     if content_mode == "historia":
         story = base.pick_unused_historical_story(video_history)

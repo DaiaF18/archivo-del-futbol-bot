@@ -5,16 +5,14 @@ import bot_futbol_reels as reels
 
 
 class ArchivoDelFutbolTests(unittest.TestCase):
-    def test_pick_next_content_mode_alternates(self):
+    def test_pick_next_content_mode_90_10_ratio(self):
         self.assertEqual(cards.pick_next_content_mode({"published": []}, "auto"), "historia")
-        self.assertEqual(
-            cards.pick_next_content_mode({"published": [{"content_mode": "historia"}]}, "auto"),
-            "noticias",
-        )
-        self.assertEqual(
-            cards.pick_next_content_mode({"published": [{"content_mode": "noticias"}]}, "auto"),
-            "historia",
-        )
+        eight_hist = [{"content_mode": "historia"} for _ in range(8)]
+        self.assertEqual(cards.pick_next_content_mode({"published": eight_hist}, "auto"), "historia")
+        nine_hist = [{"content_mode": "historia"} for _ in range(9)]
+        self.assertEqual(cards.pick_next_content_mode({"published": nine_hist}, "auto"), "noticias")
+        after_news = nine_hist + [{"content_mode": "noticias"}]
+        self.assertEqual(cards.pick_next_content_mode({"published": after_news}, "auto"), "historia")
         self.assertEqual(cards.pick_next_content_mode({"published": []}, "noticias"), "noticias")
 
     def test_pick_unused_historical_story_avoids_history(self):

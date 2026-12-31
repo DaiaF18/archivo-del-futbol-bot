@@ -371,6 +371,150 @@ HISTORICAL_ARCHIVE = [
         "lon": -38.5224,
         "facts": "Junio de 2014; emparejada con tres campeones del mundo (Uruguay, Italia e Inglaterra), Costa Rica derrotó 3-1 a Uruguay, 1-0 a Italia y empató 0-0 con Inglaterra para liderar el grupo invicta y caer solo en penales en cuartos ante Países Bajos.",
     },
+    {
+        "topic_key": "figo-traicion-camp-nou-cochinillo-2002",
+        "era": "BARCELONA · 2002",
+        "title": "La traición más ruidosa del fútbol: el regreso de Figo al Camp Nou",
+        "wiki_en": "Luís Figo",
+        "wiki_extra": ["Camp Nou", "El Clásico"],
+        "place": "CAMP NOU",
+        "country": "ESPAÑA",
+        "lat": 41.3809,
+        "lon": 2.1228,
+        "facts": "23 de noviembre de 2002; tras fichar por el Real Madrid en 2000 por 60 millones de euros, Luís Figo volvió al Camp Nou en un Clásico interrumpido 16 minutos por una lluvia de objetos cuando iba a cobrar un córner.",
+    },
+    {
+        "topic_key": "mano-luis-suarez-uruguay-ghana-2010",
+        "era": "JOHANNESBURGO · 2010",
+        "title": "La mano de Luis Suárez al 120': el sacrificio que salvó a Uruguay en Sudáfrica",
+        "wiki_en": "Uruguay v Ghana (2010 FIFA World Cup)",
+        "wiki_extra": ["Luis Suárez", "Soccer City"],
+        "place": "SOCCER CITY",
+        "country": "SUDÁFRICA",
+        "lat": -26.2348,
+        "lon": 27.9826,
+        "facts": "2 de julio de 2010; cuartos de final del Mundial; en el último minuto de la prórroga (120'), Suárez detuvo un gol seguro con las manos sobre la línea, fue expulsado, Asamoah Gyan estrelló el penal en el travesaño y Uruguay avanzó 4-2 en penales.",
+    },
+    {
+        "topic_key": "corea-italia-2002-byron-moreno-polemica",
+        "era": "DAEJEON · 2002",
+        "title": "El arbitraje más polémico de los Mundiales: Corea del Sur vs Italia 2002",
+        "wiki_en": "2002 FIFA World Cup knockout stage",
+        "wiki_extra": ["Byron Moreno", "Francesco Totti", "Ahn Jung-hwan"],
+        "place": "DAEJEON",
+        "country": "COREA DEL SUR",
+        "lat": 36.3653,
+        "lon": 127.3249,
+        "facts": "18 de junio de 2002; octavos de final; Italia cayó 2-1 con gol de oro de Ahn Jung-hwan tras un penal dudoso, un gol legítimo anulado a Damiano Tommasi y la expulsión de Francesco Totti por supuesta simulación.",
+    },
+    {
+        "topic_key": "remontada-6-1-barcelona-psg-2017",
+        "era": "BARCELONA · 2017",
+        "title": "6-1 en el Camp Nou: la remontada más imposible de la Champions League",
+        "wiki_en": "FC Barcelona 6–1 Paris Saint-Germain F.C.",
+        "wiki_extra": ["Camp Nou", "Neymar", "Sergi Roberto"],
+        "place": "CAMP NOU",
+        "country": "ESPAÑA",
+        "lat": 41.3809,
+        "lon": 2.1228,
+        "facts": "8 de marzo de 2017; tras perder 4-0 en París, el Barcelona marcó tres goles en los últimos 7 minutos (88', 91' y 95' por Sergi Roberto) para convertirse en el único equipo en remontar un 4-0 en la historia de la Champions.",
+    },
+    {
+        "topic_key": "ronaldinho-ovacion-santiago-bernabeu-2005",
+        "era": "MADRID · 2005",
+        "title": "El día que el Santiago Bernabéu se puso de pie para aplaudir a Ronaldinho",
+        "wiki_en": "Ronaldinho",
+        "wiki_extra": ["Santiago Bernabéu Stadium", "El Clásico"],
+        "place": "SANTIAGO BERNABÉU",
+        "country": "ESPAÑA",
+        "lat": 40.4530,
+        "lon": -3.6883,
+        "facts": "19 de noviembre de 2005; FC Barcelona venció 3-0 al Real Madrid; tras dos goles individuales espectaculares de Ronaldinho, la afición rival del Bernabéu lo ovacionó de pie, un gesto casi inédito desde Maradona en 1983.",
+    },
+    {
+        "topic_key": "roberto-baggio-penal-pasadena-1994",
+        "era": "PASADENA · 1994",
+        "title": "El hombre que murió de pie: el penal de Roberto Baggio en la final de 1994",
+        "wiki_en": "1994 FIFA World Cup final",
+        "wiki_extra": ["Roberto Baggio", "Rose Bowl (stadium)"],
+        "place": "ROSE BOWL",
+        "country": "ESTADOS UNIDOS",
+        "lat": 34.1613,
+        "lon": -118.1676,
+        "facts": "17 de julio de 1994; tras cargar a Italia hasta la final con 5 goles en rondas eliminatorias y jugando lesionado, Roberto Baggio mandó por encima del travesaño el penal definitivo y Brasil ganó su cuarto Mundial.",
+    },
+    {
+        "topic_key": "martin-palermo-tres-penales-fallados-1999",
+        "era": "LUQUE · 1999",
+        "title": "El récord más insólito del fútbol: Martín Palermo falló 3 penales en un mismo partido",
+        "wiki_en": "Martín Palermo",
+        "wiki_extra": ["1999 Copa América", "Argentina national football team"],
+        "place": "LUQUE",
+        "country": "PARAGUAY",
+        "lat": -25.2700,
+        "lon": -57.4872,
+        "facts": "4 de julio de 1999; Copa América ante Colombia (derrota 3-0); Martín Palermo erró tres penales en los minutos 5', 76' y 90' — uno al travesaño, uno desviado y otro atajado por Miguel Calero — récord Guinness aún vigente.",
+    },
+    {
+        "topic_key": "garrincha-alegria-del-pueblo-piernas-torcidas",
+        "era": "CHILE · 1962",
+        "title": "Garrincha: el genio al que los médicos prohibieron jugar y ganó dos Mundiales",
+        "wiki_en": "Garrincha",
+        "wiki_extra": ["1962 FIFA World Cup", "Brazil national football team"],
+        "place": "SANTIAGO",
+        "country": "CHILE",
+        "lat": -33.4646,
+        "lon": -70.6105,
+        "facts": "Con una pierna 6 centímetros más corta que la otra y desviación de columna, Garrincha fue figura en 1958 y, tras la lesión de Pelé en 1962, cargó a Brasil hasta el título siendo goleador y mejor jugador del torneo; Brasil nunca perdió un partido que jugó junto a Pelé.",
+    },
+    {
+        "topic_key": "river-boca-final-libertadores-madrid-2018",
+        "era": "MADRID · 2018",
+        "title": "La final de Libertadores más loca de la historia: River vs Boca en Madrid",
+        "wiki_en": "2018 Copa Libertadores finals",
+        "wiki_extra": ["Santiago Bernabéu Stadium", "Juan Fernando Quintero"],
+        "place": "SANTIAGO BERNABÉU",
+        "country": "ESPAÑA",
+        "lat": 40.4530,
+        "lon": -3.6883,
+        "facts": "9 de diciembre de 2018; tras incidentes en Buenos Aires, el Superclásico sudamericano se definió a 10,000 kilómetros en Madrid; River Plate remontó y venció 3-1 en prórroga a Boca Juniors con goles de Pratto, Quintero y Pity Martínez.",
+    },
+    {
+        "topic_key": "ronaldo-misterio-final-francia-1998",
+        "era": "PARÍS · 1998",
+        "title": "El misterio de París 1998: las horas previas de Ronaldo antes de la final",
+        "wiki_en": "1998 FIFA World Cup final",
+        "wiki_extra": ["Ronaldo (Brazilian footballer)", "Stade de France"],
+        "place": "STADE DE FRANCE",
+        "country": "FRANCIA",
+        "lat": 48.9244,
+        "lon": 2.3601,
+        "facts": "12 de julio de 1998; horas antes de enfrentar a Francia, Ronaldo Nazário sufrió convulsiones en el hotel, fue sacado de la planilla inicial y reincorporado 45 minutos antes del pitazo; Francia ganó 3-0 con doblete de Zidane.",
+    },
+    {
+        "topic_key": "iniesta-gol-final-sudafrica-2010",
+        "era": "JOHANNESBURGO · 2010",
+        "title": "Minuto 116: el gol de Iniesta que dio a España su única estrella",
+        "wiki_en": "2010 FIFA World Cup final",
+        "wiki_extra": ["Andrés Iniesta", "Soccer City"],
+        "place": "SOCCER CITY",
+        "country": "SUDÁFRICA",
+        "lat": -26.2348,
+        "lon": 27.9826,
+        "facts": "11 de julio de 2010; en una final marcada por 14 tarjetas amarillas, Andrés Iniesta definió al 116' tras pase de Cesc Fàbregas y dedicó el gol a su amigo fallecido Dani Jarque con la camiseta 'Dani Jarque siempre con nosotros'.",
+    },
+    {
+        "topic_key": "chapecoense-gesto-atletico-nacional-2016",
+        "era": "MEDELLÍN · 2016",
+        "title": "El gesto que conmovió al mundo: cuando Atlético Nacional pidió darle la copa a Chapecoense",
+        "wiki_en": "LaMia Flight 2933",
+        "wiki_extra": ["Chapecoense", "Estadio Atanasio Girardot"],
+        "place": "MEDELLÍN",
+        "country": "COLOMBIA",
+        "lat": 6.2568,
+        "lon": -75.5902,
+        "facts": "28 de noviembre de 2016; tras el accidente aéreo que cobró 71 vidas cuando Chapecoense viajaba a jugar la final de la Copa Sudamericana, Atlético Nacional solicitó formalmente a la CONMEBOL otorgar el título al club brasileño y llenó el Atanasio Girardot en homenaje.",
+    },
 ]
 
 USER_AGENT = "ArchivoDelFutbol-Bot/1.0 (+https://github.com)"
@@ -568,15 +712,24 @@ def get_minutes_since_last_post(history, now_utc):
         return None
 
 
+HISTORICAL_STREAK_BEFORE_NEWS = 9  # 90% archivo histórico / máx. 10% bombas mundiales
+
+
 def pick_next_content_mode(history, requested_mode="auto"):
-    """Alterna entre modo 'historia' (archivo documental) y 'noticias' (actualidad)."""
+    """Aplica regla 90/10: 9 publicaciones de 'historia' antes de evaluar 1 bomba mundial ('noticias')."""
     if requested_mode in ("historia", "noticias"):
         return requested_mode
     published = history.get("published", [])
     if not published:
         return "historia"
-    last_mode = (published[-1].get("content_mode") or "").strip().lower()
-    return "noticias" if last_mode == "historia" else "historia"
+    consecutive_historia = 0
+    for entry in reversed(published):
+        mode = (entry.get("content_mode") or "").strip().lower()
+        if mode == "historia":
+            consecutive_historia += 1
+        else:
+            break
+    return "noticias" if consecutive_historia >= HISTORICAL_STREAK_BEFORE_NEWS else "historia"
 
 
 def pick_unused_historical_story(history):
@@ -726,13 +879,14 @@ RESPONDE ÚNICAMENTE JSON VÁLIDO:
 
 def call_gemini_news_card(api_key, items, history):
     recent = history.get("published", [])[-25:]
-    prompt = f"""Eres el editor de actualidad de "Archivo del Fútbol" (medio digital serio de fútbol en español para Latinoamérica).
+    prompt = f"""Eres el editor de "Archivo del Fútbol" (medio documental 100% fútbol en español para Latinoamérica).
 
-OBJETIVO:
-Elige UNA noticia real de fútbol reciente de la lista de abajo.
-- Si hay un hecho de ALTO IMPACTO confirmado por AL MENOS 2 artículos con distinto campo "brand" (fichaje bomba oficial, final/título, lesión grave de estrella, despido de DT top, resultado histórico), usa news_type="breaking" y section="ÚLTIMA HORA" (incluye ambos IDs en source_ids).
-- Si no, elige la noticia más interesante de fútbol (news_type="general") usando section en: NOTICIAS, FICHAJES, CHAMPIONS, SELECCIONES, CONCACAF o SUDAMÉRICA.
-- NO repitas ningún topic_key del historial.
+OBJETIVO ESTRICTO (SOLO BOMBAS MUNDIALES — CERO RELLENO):
+Revisa la lista de abajo y responde has_post=true ÚNICAMENTE si existe una **BOMBA MUNDIAL DE FÚTBOL** confirmada por **AL MENOS 2 artículos con distinto campo "brand"** (incluye ambos IDs en source_ids):
+- SÍ CALIFICA: fichaje histórico oficial de superestrella, título o final mayor (Champions, Mundial, Libertadores, Copa América, Eurocopa), goleada histórica, récord histórico roto, escándalo mayor o despido/renuncia bomba de élite.
+- PROHIBIDO (responde has_post=false): lesiones rutinarias (esguinces, bajas de semanas, molestias), previas de partidos, alineaciones probables, declaraciones cotidianas, rumores sin confirmar o deportes que NO sean fútbol.
+- Si NO hay una bomba mundial real confirmada por 2 medios distintos, responde has_post=false (el bot publicará automáticamente una historia del Archivo Histórico).
+- NO repitas ningún topic_key ni el mismo suceso del historial.
 - RIGOR TOTAL: solo hechos presentes en los artículos, sin inventar cifras ni rumores como hechos.
 
 HISTORIAL RECIENTE:
@@ -744,13 +898,13 @@ ARTÍCULOS DE FÚTBOL DISPONIBLES:
 RESPONDE ÚNICAMENTE JSON VÁLIDO:
 {{
   "has_post": true o false,
-  "news_type": "breaking" o "general",
-  "section": "ÚLTIMA HORA" o "NOTICIAS" o "FICHAJES" o "CHAMPIONS" o "SELECCIONES" o "CONCACAF" o "SUDAMÉRICA",
+  "news_type": "breaking",
+  "section": "ÚLTIMA HORA" o "FICHAJES" o "CHAMPIONS" o "SELECCIONES" o "CONCACAF" o "SUDAMÉRICA",
   "tag_top_left": "etiqueta breve en mayúsculas (máx 22 caracteres)",
   "reason": "motivo breve",
   "topic_key": "slug-en-kebab-case",
-  "source_ids": [id_1, id_2_opcional],
-  "headline": "Titular directo de máximo 12 palabras",
+  "source_ids": [id_1, id_2],
+  "headline": "Titular contundente de máximo 12 palabras",
   "card_lines": ["LÍNEA 1", "LÍNEA 2 DORADA", "LÍNEA 3"],
   "accent_line_index": 1,
   "paragraph_1": "Primer párrafo claro y verificado.",
@@ -1274,10 +1428,11 @@ def main():
             else:
                 by_id = {it["id"]: it for it in items}
                 chosen_sources = dedupe_by_brand([by_id[i] for i in decision.get("source_ids", []) if i in by_id])
-                if not chosen_sources:
+                if len(chosen_sources) < 2:
+                    print("[INFO] Noticia sin confirmación de 2 medios independientes; cambiando a modo HISTORIA.")
                     content_mode = "historia"
                 else:
-                    is_breaking = (decision.get("news_type") == "breaking" and len(chosen_sources) >= 2)
+                    is_breaking = True
 
     if content_mode == "historia":
         story = pick_unused_historical_story(history)
