@@ -1360,6 +1360,7 @@ def main():
             publish_make_webhook.get_webhook_url(),
             {
                 "channel": "archivo-del-futbol",
+                "fb_page_id": get_config("FB_PAGE_ID", "1596219956898742"),
                 "media_type": "photo",
                 "drive_file_id": drive_res["id"],
                 "drive_url": drive_res.get("webViewLink", ""),
