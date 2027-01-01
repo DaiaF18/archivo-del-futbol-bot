@@ -82,8 +82,9 @@ jobs:
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
           GDRIVE_FOLDER_REELS: 1SF2I1zqa2NHfbzwxKkURUL2iuvVRJPYm
           GDRIVE_FOLDER_GUIONES: 1SLByOLfEWisG9TZpGLYX6XkZjLcRtfQn
-          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
-          MAKE_WEBHOOK_SECRET: ${{ secrets.MAKE_WEBHOOK_SECRET }}
+          DRIVE_ONLY: 'true'
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           VIDEO_PUBLISH_STATE: published
           REEL_TTS_VOICE: es-MX-JorgeNeural
           REEL_TTS_RATE: '+5%'
@@ -93,8 +94,8 @@ jobs:
           ARGS="$ARGS --state $STATE"
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
-          elif [ -z "$MAKE_WEBHOOK_URL" ] && { [ -z "$FB_PAGE_ID" ] || [ -z "$FB_PAGE_ACCESS_TOKEN" ]; }; then
-            echo "[INFO] Aún faltan secrets MAKE_WEBHOOK_URL o FB_PAGE_*. Ejecutando en --dry-run."
+          elif [ -z "$GDRIVE_REFRESH_TOKEN" ]; then
+            echo "[INFO] Aún falta GDRIVE_REFRESH_TOKEN. Ejecutando en --dry-run."
             ARGS="$ARGS --dry-run"
           fi
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
